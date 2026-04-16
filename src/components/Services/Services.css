@@ -1,0 +1,200 @@
+/* --- Recent Work Section --- */
+.recent-work {
+    padding: 6rem 4rem;
+    background-color: #f9f9f9;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.btn-see-all {
+    border-bottom: 2px solid #111;
+    padding-bottom: 2px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+}
+
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    
+
+}
+
+/* --- Import flip--- */
+
+
+.card {
+  width: 300px;
+  height: 350px;
+  margin: 1rem auto;
+  perspective: 1000px;
+  cursor: pointer;
+  display: block;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  display: block;
+  
+  
+}
+.card-front{
+  display: block;
+  padding-top: 50%;
+}
+.card:hover .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back1 {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+}
+
+.card-front,
+.card-back2 {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+}
+
+.card-front,
+.card-back3 {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+}
+
+
+.card-front {
+  background: #f9f9f9;
+  border: 1px solid #e5e7eb;
+}
+
+.card-back1 {
+  background-image: url('burna.jpeg');
+  background-size: cover;
+  background-position: center;
+  color: white;
+  transform: rotateY(180deg);
+}
+
+.card-back2 {
+  background-image: url('davido.jpg');
+  background-size: cover;
+  background-position: center;
+  color: white;
+  transform: rotateY(180deg);
+}
+
+.card-back3 {
+  background-image: url('tiwa.jpg');
+  background-size: cover;
+  background-position: center;
+  color: white;
+  transform: rotateY(180deg);
+}
+
+
+.work-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.work-card p {
+    font-size: 0.95rem;
+    color: #666666;
+}
+
+
+
+
+
+
+
+
+
+/* The outer window that hides the overflow */
+.marquee {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .1);
+    border: 1px solid rgba(0, 0, 0, .15);
+    background-color: #ffffff;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    padding: 20px 0; /* Adds space above and below the images */
+    margin-top: 90px;
+}
+
+/* The long track holding all the images */
+.marquee-track {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    padding-right: 4rem;
+    width: max-content; /* Forces the track to be as wide as all images combined */
+     transform: translateX(100%);
+    /* Apply the animation */
+    animation: scroll-images 15s linear infinite;
+}
+
+/* Ensure the images are a consistent size */
+.marquee-track img {
+    height: 60px; /* Adjust this based on your logos */
+    width: auto;
+    
+    object-fit: contain;
+}
+
+/* Pause the scrolling when the user hovers over it (optional but nice) */
+.marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+/* The Keyframes */
+@keyframes scroll-images {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        /* Move exactly halfway (which is the length of the first set of images) */
+        /* It will instantly snap back to 0% at this point, creating a seamless loop */
+        transform: translateX(-50%);
+    }
+}
+
